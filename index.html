@@ -149,17 +149,14 @@ body.lang-ja :is(h1, h2, h3, h4) { word-break: auto-phrase; letter-spacing: .02e
   position: absolute; top: 0; bottom: 0; right: 0; width: 64%; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 38%); mask-image: linear-gradient(90deg, transparent 0, #000 38%);
 }
-.hero__slide { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0; animation: heroFade 50s linear infinite }
+.hero__slide { position: absolute; inset: 0; background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0; animation: heroFade 40s linear infinite }
 /* negative first delay: the first image is already visible when the page opens */
 .hero__slide:nth-child(1) { animation-delay: -2s }
 .hero__slide:nth-child(2) { animation-delay: 8s }
 .hero__slide:nth-child(3) { animation-delay: 18s }
 .hero__slide:nth-child(4) { animation-delay: 28s }
-.hero__slide:nth-child(5) { animation-delay: 38s }
-/* pairs stay near native resolution so they remain sharp */
-.hero__slide--pair { background-size: auto min(66%, 440px), auto min(66%, 440px); background-position: 14% 100%, 100% 0 }
 .hero__slide--wide { background-size: min(78%, 1000px) auto; background-position: 100% 50% }
-@keyframes heroFade { 0% { opacity: 0 } 4% { opacity: .92 } 20% { opacity: .92 } 24% { opacity: 0 } 100% { opacity: 0 } }
+@keyframes heroFade { 0% { opacity: 0 } 5% { opacity: .92 } 25% { opacity: .92 } 30% { opacity: 0 } 100% { opacity: 0 } }
 .hero__kicker { font-size: 15px; color: #c9d6e4; margin-bottom: 14px }
 .hero__title { font-size: clamp(42px, 6.4vw, 76px); line-height: 1.08; color: #fff; letter-spacing: -.01em }
 .hero__subtitle-ja { font-family: var(--serif); font-size: clamp(18px, 2vw, 22px); color: #dfe8f1; letter-spacing: .14em; margin-top: 10px }
@@ -181,7 +178,6 @@ body.lang-ja :is(h1, h2, h3, h4) { word-break: auto-phrase; letter-spacing: .02e
     position: relative; width: auto; height: clamp(230px, 58vw, 400px);
     -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent); mask-image: linear-gradient(180deg, #000 62%, transparent);
   }
-  .hero__slide--pair { background-size: auto 78%, auto 78%; background-position: 0 100%, 100% 0 }
   .hero__slide--wide { background-size: min(94%, 640px) auto; background-position: 50% 40% }
   .hero__inner { min-height: 0; padding-top: 8px; padding-bottom: 48px }
   .hero__tagline { margin: 24px 0 26px }
@@ -595,11 +591,10 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; use
 <section class="hero" id="top">
   <!-- Research images: slow crossfade, beside the text on wide screens and above it on phones -->
   <div class="hero__bg" aria-hidden="true">
-    <div class="hero__slide hero__slide--pair" style="background-image:url('/images/hero/hero-1tem.webp?v=6'),url('/images/hero/hero-1l.webp?v=6')"></div>
+    <div class="hero__slide hero__slide--wide" style="background-image:url('/images/hero/hero-1-em.webp?v=1')"></div>
     <div class="hero__slide hero__slide--wide" style="background-image:url('/images/hero/hero-2.webp?v=6')"></div>
     <div class="hero__slide" style="background-image:url('/images/hero/hero-3.webp?v=5')"></div>
-    <div class="hero__slide" style="background-image:url('/images/hero/area-3.webp?v=1')"></div>
-    <div class="hero__slide hero__slide--wide" style="background-image:url('/images/hero/hero-5.webp?v=1')"></div>
+    <div class="hero__slide hero__slide--wide" style="background-image:url('/images/hero/hero-4-culture.webp?v=1')"></div>
   </div>
   <div class="hero__inner">
     <span class="hero__kicker ja">昭和医科大学 医学部</span>
@@ -702,7 +697,7 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; use
 
       <!-- Area 2 -->
       <div class="area-card">
-        <div class="area-img" aria-hidden="true" style="background-image:url('/images/hero/hero-1l.webp?v=6')"></div>
+        <div class="area-img" aria-hidden="true" style="background-image:url('/images/hero/area-2.webp?v=1')"></div>
         <h3 class="area-title en">Renal Pathology &amp; Multimodal Morphology</h3>
         <h3 class="area-title-ja ja">腎病理とマルチモーダル形態解析</h3>
         <p class="area-body">
