@@ -372,6 +372,8 @@ body.lang-ja .pi-career dd { word-break: auto-phrase }
 .member-grid--compact .person-photo { width: 84px; flex: none }
 .member-grid--compact .person-photo__initials { font-size: 21px }
 .member-name-ja { font-size: 20px; letter-spacing: .06em !important; line-height: 1.45 }
+body.lang-en :is(.pi-name-ja, .member-name-ja) { letter-spacing: 0 !important }
+body.lang-en .pi-name-ja { margin-bottom: 14px }
 .member-name-en { font-size: 14px; color: var(--fg-mid); line-height: 1.5 }
 .member-position { font-size: 14px; color: var(--fg-dim); line-height: 1.6; margin-top: 4px }
 .member-affil { font-size: 13px; line-height: 1.65; color: var(--fg-mid) }
@@ -562,7 +564,7 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; use
   <div class="nav__inner">
     <a href="#top" class="nav__brand" style="text-decoration:none">
       <span class="nav__brand-en">Kawanishi Lab</span>
-      <span class="nav__brand-ja">川西研究室</span>
+      <span class="nav__brand-ja ja">川西研究室</span>
     </a>
     <ul class="nav__links" id="navLinks">
       <li><a href="#research" class="ja">研究</a><a href="#research" class="en">Research</a></li>
@@ -574,7 +576,7 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; use
       <li><a href="#join" class="ja">参加案内</a><a href="#join" class="en">Join Us</a></li>
     </ul>
     <div class="nav__right">
-      <div class="lang-switch" role="group" aria-label="Language / 言語">
+      <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" class="lang-opt" data-lang="ja" lang="ja">日本語</button>
         <button type="button" class="lang-opt" data-lang="en" lang="en">English</button>
       </div>
@@ -1274,7 +1276,7 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; use
     <div class="container">
       <p class="page-hero__eyebrow">Kawanishi Lab</p>
       <h1 class="page-hero__title">People</h1>
-      <p class="page-hero__title-ja">メンバー</p>
+      <p class="page-hero__title-ja ja">メンバー</p>
       <p class="page-hero__lead">
         <span class="ja">異なる専門性を持つメンバーが、形態学・空間生物学・分子生物学を横断して研究に取り組んでいます。</span>
         <span class="en">Our members bring different areas of expertise and work across morphology, spatial biology, and molecular biology.</span>
@@ -1339,7 +1341,7 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; use
     <div class="container">
       <p class="page-hero__eyebrow">Kawanishi Lab</p>
       <h1 class="page-hero__title">Lab Life</h1>
-      <p class="page-hero__title-ja">研究室の活動</p>
+      <p class="page-hero__title-ja ja">研究室の活動</p>
       <p class="page-hero__lead">
         <span class="ja">学会・研究会、Lab Meeting、共同研究や研究者の訪問など、研究室の日々の活動を紹介します。</span>
         <span class="en">Conferences, lab meetings, collaborations, and visitors: a look at everyday life in the lab.</span>
@@ -1389,7 +1391,7 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; use
   <div class="footer__inner">
     <div class="footer__brand">
       <div class="footer__brand-name">Kawanishi Lab</div>
-      <div class="footer__brand-name-ja">川西研究室</div>
+      <div class="footer__brand-name-ja ja">川西研究室</div>
       <div class="footer__address" style="margin-top:8px">
         <span class="ja">昭和医科大学 医学部<br>解剖学講座 顕微解剖学部門<br>〒142-8555 東京都品川区旗の台1-5-8</span>
         <span class="en">Showa Medical University School of Medicine<br>Department of Anatomy<br>1-5-8 Hatanodai, Shinagawa-ku, Tokyo 142-8555, Japan</span>
@@ -1732,7 +1734,7 @@ const LAB_LIFE = [
     box.append(el('span', 'person-photo__initials', initials(person.nameEn)));
     if (person.photo) {
       const img = new Image();
-      img.alt = person.nameEn + (person.nameJa ? ' / ' + person.nameJa : '');
+      img.alt = person.nameEn;
       img.loading = 'lazy';
       img.onload = () => box.classList.add('has-photo');
       img.onerror = () => img.remove();
@@ -1759,9 +1761,9 @@ const LAB_LIFE = [
 
     const right = el('div');
     right.append(el('p', 'pi-role', 'Principal Investigator'));
-    right.append(el('h2', 'pi-name-ja', p.nameJa));
-    right.append(el('p', 'pi-name-en', p.nameEn + (p.degrees ? ', ' + p.degrees : '')));
-    right.append(el('p', 'pi-position', p.positionJa + ' / ' + p.positionEn));
+    const piEn = p.nameEn + (p.degrees ? ', ' + p.degrees : '');
+    right.append(el('h2', 'pi-name-ja ja', p.nameJa), el('p', 'pi-name-en ja', piEn), el('h2', 'pi-name-ja en', piEn));
+    right.append(bi('p', 'pi-position', p.positionJa + ' / ' + p.positionEn, p.positionEn));
     right.append(bi('p', 'pi-affil', p.affiliationJa, p.affiliationEn));
 
     const bio = el('div', 'pi-bio');
@@ -1811,8 +1813,9 @@ const LAB_LIFE = [
     const body = el('div');
     body.style.cssText = 'display:flex;flex-direction:column;gap:10px;min-width:0;flex:1';
     const head = el('div');
-    if (m.nameJa) head.append(el('h4', 'member-name-ja', m.nameJa));
-    head.append(el('p', 'member-name-en', m.nameEn));
+    // Japanese page: kanji name with the English name below; English page: English name only
+    if (m.nameJa) head.append(el('h4', 'member-name-ja ja', m.nameJa), el('p', 'member-name-en ja', m.nameEn), el('h4', 'member-name-ja en', m.nameEn));
+    else head.append(el('h4', 'member-name-ja', m.nameEn));
     if (m.positionJa || m.positionEn) head.append(bi('p', 'member-position', m.positionJa || m.positionEn, m.positionEn || m.positionJa));
     body.append(head);
     if (m.affiliationJa || m.affiliationEn) {
@@ -1844,7 +1847,7 @@ const LAB_LIFE = [
       shown++;
       const g = el('div', 'people-group');
       const h = el('h3', 'people-group__title');
-      h.append(el('span', 'en', cat.en), el('span', 'ja', cat.ja), el('small', 'ja', cat.en), el('small', 'en', cat.ja));
+      h.append(el('span', 'en', cat.en), el('span', 'ja', cat.ja), el('small', 'ja', cat.en));
       // compact: true → smaller photo beside the name (students, visitors); faculty keep the large card
       const grid = el('div', cat.compact ? 'member-grid member-grid--compact' : 'member-grid');
       people.forEach(m => grid.append(memberCard(m)));
