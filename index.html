@@ -263,7 +263,8 @@ body.lang-ja .flow-step { word-break: auto-phrase }
 .news-date { font-size: 14px; color: var(--fg-dim); font-variant-numeric: tabular-nums; line-height: 1.7 }
 .news-badge { display: block; font-size: 14px; line-height: 1.7; color: var(--glow) }
 .news-title { font-weight: 600; color: var(--fg) }
-.news-item em { font-weight: 600; color: var(--fg) }   /* journal names */
+.news-item :is(em, strong) { font-weight: 600; color: var(--fg) }   /* em: journal names, strong: societies and meetings */
+.news-item a strong { color: inherit }
 .news-text { font-size: 15px; color: var(--fg-mid) }
 .news-more { margin-top: 8px; width: 100%; min-height: 52px; background: none; border: 1px solid var(--border); border-radius: 3px; color: var(--accent); font: 500 15px/1.4 var(--sans); cursor: pointer }
 .news-more:hover { border-color: var(--accent) }
@@ -982,8 +983,8 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; use
         <div>
           <span class="news-badge news-badge--media">Talk</span>
           <div class="news-text">
-            <span class="ja"><span class="news-title">北里大学にて川西教授が招聘講演</span><br>2026年12月10日、北里大学 医学部 解剖学の阪上 洋行 教授にお招きいただき、北里医学会学術招聘講演会にて川西教授が「組織の形態と分子情報から病態を読み解く ― 糖鎖生物学から空間解析への展開 ―」と題して講演しました。北里大学解剖学の素晴らしいチームワークと研究環境に、大きな刺激を受けました。今後も阪上研究室との交流を深めてまいります。</span>
-            <span class="en"><span class="news-title">Prof. Kawanishi gives an invited lecture at Kitasato University</span><br>On December 10, 2026, Prof. Kawanishi gave an invited lecture at the Kitasato Medical Society, hosted by Prof. Hiroyuki Sakagami (Department of Anatomy, Kitasato University School of Medicine). We were greatly inspired by the teamwork and research environment of the Department of Anatomy at Kitasato University, and we look forward to deepening our exchange with the Sakagami Lab.</span>
+            <span class="ja"><span class="news-title">北里大学にて川西教授が招聘講演</span><br>2026年12月10日、北里大学 医学部 解剖学の阪上 洋行 教授にお招きいただき、<strong>北里医学会学術招聘講演会</strong>にて川西教授が「組織の形態と分子情報から病態を読み解く ― 糖鎖生物学から空間解析への展開 ―」と題して講演しました。北里大学解剖学の素晴らしいチームワークと研究環境に、大きな刺激を受けました。今後も阪上研究室との交流を深めてまいります。</span>
+            <span class="en"><span class="news-title">Prof. Kawanishi gives an invited lecture at Kitasato University</span><br>On December 10, 2026, Prof. Kawanishi gave an invited lecture at the <strong>Kitasato Medical Society</strong>, hosted by Prof. Hiroyuki Sakagami (Department of Anatomy, Kitasato University School of Medicine). We were greatly inspired by the teamwork and research environment of the Department of Anatomy at Kitasato University, and we look forward to deepening our exchange with the Sakagami Lab.</span>
           </div>
         </div>
       </div>
@@ -1002,8 +1003,8 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; use
         <div>
           <span class="news-badge news-badge--media">Meeting</span>
           <div class="news-text">
-            <span class="ja"><span class="news-title">第2回メディカルLVSEM研究会が盛会のうちに終了しました</span><br>2026年11月14日、川西教授が大会長を務めた<a href="https://lv-sem.org/906/" target="_blank" rel="noopener">第2回メディカルLVSEM研究会</a>を、日立ハイテク本社（東京都港区虎ノ門）とWebのハイブリッド形式で開催しました。テーマは「進化する病理解析 ー LVSEMの新たな価値を探る」です。一般演題、教育講演、AI画像解析と空間トランスクリプトーム解析に関する特別講演を通じて、LVSEMならではの強みと、病理診断・医学研究における新たな価値について活発な議論が交わされました。当研究室からは馬場助教が一般演題で発表し、康准教授が教育講演の座長を務めました。ご参加・ご協力いただいた皆様に心より御礼申し上げます。</span>
-            <span class="en"><span class="news-title">2nd Medical LVSEM Research Society Meeting held successfully</span><br>On November 14, 2026, Prof. Kawanishi served as President of the <a href="https://lv-sem.org/906/" target="_blank" rel="noopener">2nd Medical LVSEM Research Society Meeting</a> (Japanese only), held in hybrid format at Hitachi High-Tech headquarters (Toranomon, Tokyo) and online. Under the theme "Evolving Pathological Analysis: Exploring the New Value of LVSEM," general presentations, an educational lecture, and special lectures on AI-based image analysis and spatial transcriptomics prompted lively discussion of the strengths of LVSEM and its new roles in pathological diagnosis and medical research. From our lab, Assistant Prof. Baba gave a presentation and Assoc. Prof. Kang chaired the educational lecture. We sincerely thank everyone who participated and supported the meeting.</span>
+            <span class="ja"><span class="news-title">第2回メディカルLVSEM研究会が盛会のうちに終了しました</span><br>2026年11月14日、川西教授が大会長を務めた<a href="https://lv-sem.org/906/" target="_blank" rel="noopener"><strong>第2回メディカルLVSEM研究会</strong></a>を、日立ハイテク本社（東京都港区虎ノ門）とWebのハイブリッド形式で開催しました。テーマは「進化する病理解析 ー LVSEMの新たな価値を探る」です。一般演題、教育講演、AI画像解析と空間トランスクリプトーム解析に関する特別講演を通じて、LVSEMならではの強みと、病理診断・医学研究における新たな価値について活発な議論が交わされました。当研究室からは馬場助教が一般演題で発表し、康准教授が教育講演の座長を務めました。ご参加・ご協力いただいた皆様に心より御礼申し上げます。</span>
+            <span class="en"><span class="news-title">2nd Medical LVSEM Research Society Meeting held successfully</span><br>On November 14, 2026, Prof. Kawanishi served as President of the <a href="https://lv-sem.org/906/" target="_blank" rel="noopener"><strong>2nd Medical LVSEM Research Society Meeting</strong></a> (Japanese only), held in hybrid format at Hitachi High-Tech headquarters (Toranomon, Tokyo) and online. Under the theme "Evolving Pathological Analysis: Exploring the New Value of LVSEM," general presentations, an educational lecture, and special lectures on AI-based image analysis and spatial transcriptomics prompted lively discussion of the strengths of LVSEM and its new roles in pathological diagnosis and medical research. From our lab, Assistant Prof. Baba gave a presentation and Assoc. Prof. Kang chaired the educational lecture. We sincerely thank everyone who participated and supported the meeting.</span>
           </div>
         </div>
       </div>
@@ -1012,8 +1013,8 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; use
         <div>
           <span class="news-badge news-badge--media">Talk</span>
           <div class="news-text">
-            <span class="ja"><span class="news-title">IAP2026（福岡）にて川西教授が講演</span><br>川西教授が、福岡で開催された国際病理学会（IAP2026）のShort Courseに講演者として登壇しました。本学会では、国内外の研究者との交流を深めるとともに、AIを活用した病理診断の最新動向や、三次元（3D）病理イメージング技術など、病理学の新たな研究・技術の進展について知見を深める貴重な機会となりました。今回得られた知見や交流を、今後の研究活動や国際共同研究の発展につなげてまいります。</span>
-            <span class="en"><span class="news-title">Prof. Kawanishi speaks at IAP 2026, Fukuoka</span><br>Prof. Kawanishi spoke as an invited lecturer in a Short Course at the XXXVI International Congress of the International Academy of Pathology (IAP 2026) in Fukuoka. The congress offered a valuable opportunity to connect with researchers from Japan and abroad and to learn about new developments in pathology, including AI-assisted diagnosis and three-dimensional (3D) pathology imaging. We will build on these insights and connections to advance our research and international collaborations.</span>
+            <span class="ja"><span class="news-title">IAP2026（福岡）にて川西教授が講演</span><br>川西教授が、福岡で開催された<strong>国際病理学会（IAP2026）</strong>のShort Courseに講演者として登壇しました。本学会では、国内外の研究者との交流を深めるとともに、AIを活用した病理診断の最新動向や、三次元（3D）病理イメージング技術など、病理学の新たな研究・技術の進展について知見を深める貴重な機会となりました。今回得られた知見や交流を、今後の研究活動や国際共同研究の発展につなげてまいります。</span>
+            <span class="en"><span class="news-title">Prof. Kawanishi speaks at IAP 2026, Fukuoka</span><br>Prof. Kawanishi spoke as an invited lecturer in a Short Course at the <strong>XXXVI International Congress of the International Academy of Pathology (IAP 2026)</strong> in Fukuoka. The congress offered a valuable opportunity to connect with researchers from Japan and abroad and to learn about new developments in pathology, including AI-assisted diagnosis and three-dimensional (3D) pathology imaging. We will build on these insights and connections to advance our research and international collaborations.</span>
           </div>
         </div>
       </div>
@@ -1155,8 +1156,8 @@ img { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; use
         <div>
           <span class="news-badge news-badge--award">Award</span>
           <div class="news-text">
-            <span class="ja">川西 邦夫が <a href="https://lv-sem.org/940/" target="_blank" rel="noopener">山中賞</a>（メディカルLVSEM研究会）を受賞しました。</span>
-            <span class="en">Kunio Kawanishi received the <a href="https://lv-sem.org/940/" target="_blank" rel="noopener">Yamanaka Award</a> (Japanese only) from the Medical LVSEM Research Society.</span>
+            <span class="ja">川西 邦夫が <a href="https://lv-sem.org/940/" target="_blank" rel="noopener">山中賞</a>（<strong>メディカルLVSEM研究会</strong>）を受賞しました。</span>
+            <span class="en">Kunio Kawanishi received the <a href="https://lv-sem.org/940/" target="_blank" rel="noopener">Yamanaka Award</a> (Japanese only) from the <strong>Medical LVSEM Research Society</strong>.</span>
           </div>
         </div>
       </div>
